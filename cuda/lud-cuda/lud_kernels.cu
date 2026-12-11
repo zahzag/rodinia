@@ -138,7 +138,7 @@ lud_internal (float *m, const int matrix_dim, const int offset) {
   int i;
   sum = 0;
   for (i=0; i < BLOCK_SIZE; i++)
-    sum += peri_col[ty * BLOCK_SIZE + i]; // * peri_row[i * BLOCK_SIZE + tx];
+    sum += peri_col[ty * BLOCK_SIZE + i] * peri_row[i * BLOCK_SIZE + tx];
 
   m[(global_row_id+ty)*matrix_dim+global_col_id+tx] -= sum;
 }
